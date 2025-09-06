@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peer Support Community - MindCare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: #ffffff;
+            --foreground: #475569;
+            --card: #fdf2f8;
+            --card-foreground: #475569;
+            --primary: #be123c;
+            --primary-foreground: #ffffff;
+            --secondary: #fdf2f8;
+            --secondary-foreground: #475569;
+            --muted: #fefce8;
+            --muted-foreground: #374151;
+            --accent: #ec4899;
+            --accent-foreground: #ffffff;
+            --border: #e2e8f0;
+            --radius: 0.5rem;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+        }
+
+        .heading-primary {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+        }
+
+        .heading-secondary {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: var(--background);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--foreground);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .back-button {
+            background-color: var(--secondary);
+            color: var(--secondary-foreground);
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Main Layout */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 2rem 0;
+            background: linear-gradient(135deg, var(--background) 0%, var(--secondary) 100%);
+            border-radius: var(--radius);
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: var(--muted-foreground);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Community Guidelines */
+        .guidelines-notice {
+            grid-column: 1 / -1;
+            background-color: var(--muted);
+            border: 1px solid #fbbf24;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+        }
+
+        .guidelines-notice h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .guidelines-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .guideline-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .guideline-item i {
+            color: var(--primary);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .sidebar h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .forum-categories {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .forum-categories li {
+            margin-bottom: 0.5rem;
+        }
+
+        .category-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            text-decoration: none;
+            color: var(--foreground);
+            transition: all 0.3s ease;
+            background-color: var(--background);
+        }
+
+        .category-link:hover, .category-link.active {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            border-color: var(--primary);
+        }
+
+        .category-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .post-count {
+            background-color: var(--muted);
+            color: var(--muted-foreground);
+            padding: 0.25rem 0.5rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+        }
+
+        .category-link:hover .post-count, .category-link.active .post-count {
+            background-color: rgba(255,255,255,0.2);
+            color: var(--primary-foreground);
+        }
+
+        .new-post-button {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .new-post-button:hover {
+            background-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .online-volunteers {
+            margin-top: 2rem;
+        }
+
+        .volunteer-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .volunteer-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background-color: var(--background);
+            border-radius: var(--radius);
+            font-size: 0.9rem;
+        }
+
+        .volunteer-status {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+        }
+
+        /* Main Content */
+        .main-content {
+            background-color: var(--background);
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .content-title {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .sort-options {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .sort-button {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background-color: var(--background);
+            color: var(--foreground);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .sort-button:hover, .sort-button.active {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            border-color: var(--primary);
+        }
+
+        /* Forum Posts */
+        .forum-posts {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .forum-post {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .forum-post:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .post-author {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .author-info h4 {
+            color: var(--card-foreground);
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .author-meta {
+            font-size: 0.8rem;
+            color: var(--muted-foreground);
+        }
+
+        .post-badges {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 1rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .badge.anonymous {
+            background-color: var(--muted);
+            color: var(--muted-foreground);
+        }
+
+        .badge.verified {
+            background-color: #10b981;
+            color: white;
+        }
+
+        .badge.volunteer {
+            background-color: var(--accent);
+            color: var(--accent-foreground);
+        }
+
+        .post-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--card-foreground);
+            margin-bottom: 0.5rem;
+        }
+
+        .post-preview {
+            color: var(--muted-foreground);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .post-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .post-stats {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: var(--muted-foreground);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-button {
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background-color: var(--background);
+            color: var(--foreground);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-button:hover {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            border-color: var(--primary);
+        }
+
+        /* New Post Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background-color: var(--background);
+            margin: 2rem auto;
+            padding: 2rem;
+            border-radius: var(--radius);
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--muted-foreground);
+        }
+
+        .modal-close:hover {
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--foreground);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(190, 18, 60, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+        }
+
+        .submit-button {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-button:hover {
+            background-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+
+            .sidebar {
+                position: static;
+                order: -1;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .content-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+
+            .sort-options {
+                justify-content: center;
+            }
+
+            .post-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .post-badges {
+                align-self: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo heading-primary">MindCare</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="chat.html">AI Support</a></li>
+                <li><a href="booking.html">Book Appointment</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="community.html" class="active">Community</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="heading-primary">Peer Support Community</h1>
+            <p>Connect with fellow students in a safe, moderated environment. Share experiences, offer support, and find understanding from peers who truly get it.</p>
+        </div>
+
+        <!-- Community Guidelines -->
+        <div class="guidelines-notice">
+            <h3 class="heading-secondary">
+                <i class="fas fa-shield-alt"></i>
+                Community Guidelines
+            </h3>
+            <p>This is a safe space for peer support. Please follow these guidelines to maintain a supportive environment for everyone.</p>
+            <div class="guidelines-list">
+                <div class="guideline-item">
+                    <i class="fas fa-heart"></i>
+                    <span>Be kind and respectful</span>
+                </div>
+                <div class="guideline-item">
+                    <i class="fas fa-user-secret"></i>
+                    <span>Respect privacy and anonymity</span>
+                </div>
+                <div class="guideline-item">
+                    <i class="fas fa-ban"></i>
+                    <span>No medical advice or diagnosis</span>
+                </div>
+                <div class="guideline-item">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Report concerning content</span>
+                </div>
+                <div class="guideline-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Share experiences, not personal details</span>
+                </div>
+                <div class="guideline-item">
+                    <i class="fas fa-hands-helping"></i>
+                    <span>Offer support, not solutions</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <button class="new-post-button" onclick="openNewPostModal()">
+                <i class="fas fa-plus"></i> New Post
+            </button>
+
+            <h3 class="heading-secondary">Categories</h3>
+            <ul class="forum-categories">
+                <li>
+                    <a href="#" class="category-link active" data-category="all">
+                        <div class="category-info">
+                            <i class="fas fa-comments"></i>
+                            <span>All Posts</span>
+                        </div>
+                        <span class="post-count">127</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="category-link" data-category="anxiety">
+                        <div class="category-info">
+                            <i class="fas fa-brain"></i>
+                            <span>Anxiety Support</span>
+                        </div>
+                        <span class="post-count">34</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="category-link" data-category="depression">
+                        <div class="category-info">
+                            <i class="fas fa-heart"></i>
+                            <span>Depression Support</span>
+                        </div>
+                        <span class="post-count">28</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="category-link" data-category="academic">
+                        <div class="category-info">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Academic Stress</span>
+                        </div>
+                        <span class="post-count">41</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="category-link" data-category="relationships">
+                        <div class="category-info">
+                            <i class="fas fa-users"></i>
+                            <span>Relationships</span>
+                        </div>
+                        <span class="post-count">19</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="category-link" data-category="general">
+                        <div class="category-info">
+                            <i class="fas fa-coffee"></i>
+                            <span>General Support</span>
+                        </div>
+                        <span class="post-count">5</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="online-volunteers">
+                <h3 class="heading-secondary">Online Volunteers</h3>
+                <div class="volunteer-list">
+                    <div class="volunteer-item">
+                        <div class="volunteer-status"></div>
+                        <span>Sarah M. - Peer Counselor</span>
+                    </div>
+                    <div class="volunteer-item">
+                        <div class="volunteer-status"></div>
+                        <span>Alex K. - Student Volunteer</span>
+                    </div>
+                    <div class="volunteer-item">
+                        <div class="volunteer-status"></div>
+                        <span>Jordan L. - Crisis Support</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="content-header">
+                <h2 class="content-title">Recent Posts</h2>
+                <div class="sort-options">
+                    <button class="sort-button active" data-sort="recent">Recent</button>
+                    <button class="sort-button" data-sort="popular">Popular</button>
+                    <button class="sort-button" data-sort="unanswered">Unanswered</button>
+                </div>
+            </div>
+
+            <div class="forum-posts" id="forumPosts">
+                <!-- Posts will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- New Post Modal -->
+    <div class="modal" id="newPostModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeNewPostModal()">&times;</button>
+            <h2 class="heading-secondary">Share Your Experience</h2>
+            <p style="margin-bottom: 2rem; color: var(--muted-foreground);">Your post will be reviewed by our trained volunteers before being published to ensure a safe environment for everyone.</p>
+            
+            <form id="newPostForm">
+                <div class="form-group">
+                    <label for="postCategory">Category</label>
+                    <select id="postCategory" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="anxiety">Anxiety Support</option>
+                        <option value="depression">Depression Support</option>
+                        <option value="academic">Academic Stress</option>
+                        <option value="relationships">Relationships</option>
+                        <option value="general">General Support</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="postTitle">Title</label>
+                    <input type="text" id="postTitle" name="title" placeholder="What would you like to share?" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="postContent">Your Message</label>
+                    <textarea id="postContent" name="content" placeholder="Share your experience, feelings, or ask for support. Remember, this is a safe space where you can be open about your struggles." required></textarea>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="postAnonymous" name="anonymous" checked>
+                    <label for="postAnonymous">Post anonymously (recommended for privacy)</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="postGuidelines" name="guidelines" required>
+                    <label for="postGuidelines">I have read and agree to follow the community guidelines</label>
+                </div>
+
+                <button type="submit" class="submit-button">
+                    <i class="fas fa-paper-plane"></i> Submit for Review
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Sample forum posts data
+        const forumPosts = [
+            {
+                id: 1,
+                title: "Feeling overwhelmed with finals approaching",
+                content: "Hey everyone, I'm a junior and finals are in two weeks. I can't seem to focus on studying and I keep having panic attacks. Has anyone else experienced this? How did you cope?",
+                author: "Anonymous Student",
+                authorInitials: "AS",
+                category: "academic",
+                isAnonymous: true,
+                isVolunteer: false,
+                timestamp: "2 hours ago",
+                replies: 12,
+                likes: 8,
+                views: 45
+            },
+            {
+                id: 2,
+                title: "Small wins in managing anxiety",
+                content: "I wanted to share that I've been using the breathing techniques from the resource hub for a week now, and I'm starting to feel more in control during anxious moments. It's not perfect, but it's progress!",
+                author: "Hope_Seeker",
+                authorInitials: "HS",
+                category: "anxiety",
+                isAnonymous: false,
+                isVolunteer: false,
+                timestamp: "5 hours ago",
+                replies: 18,
+                likes: 24,
+                views: 67
+            },
+            {
+                id: 3,
+                title: "Loneliness in college - you're not alone",
+                content: "I see a lot of posts about feeling isolated. As a peer volunteer, I want to remind everyone that these feelings are valid and common. College can be lonely even when surrounded by people. Let's support each other.",
+                author: "Sarah M.",
+                authorInitials: "SM",
+                category: "general",
+                isAnonymous: false,
+                isVolunteer: true,
+                timestamp: "1 day ago",
+                replies: 31,
+                likes: 45,
+                views: 123
+            },
+            {
+                id: 4,
+                title: "Struggling with roommate conflicts",
+                content: "My roommate and I have been having constant arguments and it's affecting my mental health. I dread going back to my dorm. Any advice on how to handle this situation?",
+                author: "Anonymous Student",
+                authorInitials: "AS",
+                category: "relationships",
+                isAnonymous: true,
+                isVolunteer: false,
+                timestamp: "1 day ago",
+                replies: 7,
+                likes: 3,
+                views: 28
+            },
+            {
+                id: 5,
+                title: "Finding motivation when everything feels pointless",
+                content: "I've been struggling to find meaning in my daily activities. Even things I used to enjoy don't bring me happiness anymore. How do you find motivation to keep going?",
+                author: "Lost_Student",
+                authorInitials: "LS",
+                category: "depression",
+                isAnonymous: false,
+                isVolunteer: false,
+                timestamp: "2 days ago",
+                replies: 15,
+                likes: 12,
+                views: 89
+            }
+        ];
+
+        // Initialize the forum
+        document.addEventListener('DOMContentLoaded', function() {
+            displayPosts(forumPosts);
+            initializeCategoryFilters();
+            initializeSortButtons();
+            initializeNewPostForm();
+        });
+
+        // Display forum posts
+        function displayPosts(posts) {
+            const forumPostsContainer = document.getElementById('forumPosts');
+            forumPostsContainer.innerHTML = '';
+
+            posts.forEach(post => {
+                const postElement = createPostElement(post);
+                forumPostsContainer.appendChild(postElement);
+            });
+        }
+
+        // Create individual post element
+        function createPostElement(post) {
+            const postDiv = document.createElement('div');
+            postDiv.className = 'forum-post';
+            postDiv.onclick = () => openPost(post.id);
+
+            const badges = [];
+            if (post.isAnonymous) badges.push('<span class="badge anonymous">Anonymous</span>');
+            if (post.isVolunteer) badges.push('<span class="badge volunteer">Volunteer</span>');
+
+            postDiv.innerHTML = `
+                <div class="post-header">
+                    <div class="post-author">
+                        <div class="author-avatar">${post.authorInitials}</div>
+                        <div class="author-info">
+                            <h4>${post.author}</h4>
+                            <div class="author-meta">${post.timestamp} • ${getCategoryName(post.category)}</div>
+                        </div>
+                    </div>
+                    <div class="post-badges">
+                        ${badges.join('')}
+                    </div>
+                </div>
+                <h3 class="post-title">${post.title}</h3>
+                <p class="post-preview">${post.content.substring(0, 150)}${post.content.length > 150 ? '...' : ''}</p>
+                <div class="post-footer">
+                    <div class="post-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-reply"></i>
+                            <span>${post.replies} replies</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-heart"></i>
+                            <span>${post.likes} likes</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-eye"></i>
+                            <span>${post.views} views</span>
+                        </div>
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-button" onclick="event.stopPropagation(); likePost(${post.id})" title="Like">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                        <button class="action-button" onclick="event.stopPropagation(); reportPost(${post.id})" title="Report">
+                            <i class="fas fa-flag"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            return postDiv;
+        }
+
+        // Get category display name
+        function getCategoryName(category) {
+            const categoryNames = {
+                'anxiety': 'Anxiety Support',
+                'depression': 'Depression Support',
+                'academic': 'Academic Stress',
+                'relationships': 'Relationships',
+                'general': 'General Support'
+            };
+            return categoryNames[category] || category;
+        }
+
+        // Initialize category filters
+        function initializeCategoryFilters() {
+            const categoryLinks = document.querySelectorAll('.category-link');
+            categoryLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links
+                    categoryLinks.forEach(l => l.classList.remove('active'));
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    const category = this.dataset.category;
+                    filterPostsByCategory(category);
+                });
+            });
+        }
+
+        // Filter posts by category
+        function filterPostsByCategory(category) {
+            let filteredPosts = forumPosts;
+            
+            if (category !== 'all') {
+                filteredPosts = forumPosts.filter(post => post.category === category);
+            }
+            
+            displayPosts(filteredPosts);
+        }
+
+        // Initialize sort buttons
+        function initializeSortButtons() {
+            const sortButtons = document.querySelectorAll('.sort-button');
+            sortButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    sortButtons.forEach(b => b.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const sortType = this.dataset.sort;
+                    sortPosts(sortType);
+                });
+            });
+        }
+
+        // Sort posts
+        function sortPosts(sortType) {
+            let sortedPosts = [...forumPosts];
+            
+            switch(sortType) {
+                case 'popular':
+                    sortedPosts.sort((a, b) => (b.likes + b.replies) - (a.likes + a.replies));
+                    break;
+                case 'unanswered':
+                    sortedPosts = sortedPosts.filter(post => post.replies === 0);
+                    break;
+                case 'recent':
+                default:
+                    // Already in recent order
+                    break;
+            }
+            
+            displayPosts(sortedPosts);
+        }
+
+        // Open new post modal
+        function openNewPostModal() {
+            document.getElementById('newPostModal').style.display = 'block';
+        }
+
+        // Close new post modal
+        function closeNewPostModal() {
+            document.getElementById('newPostModal').style.display = 'none';
+            document.getElementById('newPostForm').reset();
+        }
+
+        // Initialize new post form
+        function initializeNewPostForm() {
+            const form = document.getElementById('newPostForm');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(form);
+                const postData = {
+                    category: formData.get('category'),
+                    title: formData.get('title'),
+                    content: formData.get('content'),
+                    anonymous: formData.get('anonymous') === 'on'
+                };
+                
+                // Simulate post submission
+                alert('Thank you for sharing! Your post has been submitted for review by our volunteer moderators. It will be published once approved, usually within 2-4 hours.');
+                closeNewPostModal();
+            });
+        }
+
+        // Open individual post (placeholder)
+        function openPost(postId) {
+            alert(`Opening post ${postId}. In a full implementation, this would show the complete post with all replies and allow users to respond.`);
+        }
+
+        // Like post (placeholder)
+        function likePost(postId) {
+            const post = forumPosts.find(p => p.id === postId);
+            if (post) {
+                post.likes++;
+                displayPosts(forumPosts);
+            }
+        }
+
+        // Report post (placeholder)
+        function reportPost(postId) {
+            if (confirm('Are you sure you want to report this post? Our volunteer moderators will review it immediately.')) {
+                alert('Thank you for reporting. Our volunteer moderators have been notified and will review this content promptly.');
+            }
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('newPostModal');
+            if (event.target === modal) {
+                closeNewPostModal();
+            }
+        });
+    </script>
+</body>
+</html>

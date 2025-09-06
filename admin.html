@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - MindCare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: #ffffff;
+            --foreground: #475569;
+            --card: #fdf2f8;
+            --card-foreground: #475569;
+            --primary: #be123c;
+            --primary-foreground: #ffffff;
+            --secondary: #fdf2f8;
+            --secondary-foreground: #475569;
+            --muted: #fefce8;
+            --muted-foreground: #374151;
+            --accent: #ec4899;
+            --accent-foreground: #ffffff;
+            --border: #e2e8f0;
+            --radius: 0.5rem;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+        }
+
+        .heading-primary {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+        }
+
+        .heading-secondary {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: var(--background);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--foreground);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .admin-badge {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Main Layout */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--background) 0%, var(--secondary) 100%);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        .header-content h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .header-content p {
+            color: var(--muted-foreground);
+            font-size: 1.1rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .action-button {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .action-button:hover {
+            background-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .action-button.secondary {
+            background-color: var(--secondary);
+            color: var(--secondary-foreground);
+            border: 1px solid var(--border);
+        }
+
+        .action-button.secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Metric Cards */
+        .metric-card {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .metric-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .metric-icon.users { color: #3b82f6; }
+        .metric-icon.chat { color: var(--primary); }
+        .metric-icon.appointments { color: #10b981; }
+        .metric-icon.resources { color: #f59e0b; }
+        .metric-icon.community { color: var(--accent); }
+        .metric-icon.crisis { color: #ef4444; }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--card-foreground);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            color: var(--muted-foreground);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-change {
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+        }
+
+        .metric-change.positive {
+            color: #10b981;
+        }
+
+        .metric-change.negative {
+            color: #ef4444;
+        }
+
+        /* Chart Containers */
+        .chart-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .chart-card {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .chart-title {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .chart-filter {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background-color: var(--background);
+            font-size: 0.9rem;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        .chart-container.small {
+            height: 200px;
+        }
+
+        /* Data Tables */
+        .data-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .data-card {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table th {
+            background-color: var(--muted);
+            font-weight: 600;
+            color: var(--card-foreground);
+        }
+
+        .data-table tr:hover {
+            background-color: var(--secondary);
+        }
+
+        /* Status Indicators */
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+
+        .status-indicator.online { background-color: #10b981; }
+        .status-indicator.busy { background-color: #f59e0b; }
+        .status-indicator.offline { background-color: #6b7280; }
+
+        /* Alert Section */
+        .alert-section {
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .alert-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .alert-header h3 {
+            color: #dc2626;
+            font-size: 1.2rem;
+        }
+
+        .alert-list {
+            list-style: none;
+        }
+
+        .alert-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background-color: var(--background);
+            border-radius: var(--radius);
+            margin-bottom: 0.5rem;
+            border: 1px solid #fecaca;
+        }
+
+        .alert-content {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .alert-time {
+            font-size: 0.8rem;
+            color: var(--muted-foreground);
+        }
+
+        .resolve-button {
+            background-color: #dc2626;
+            color: white;
+            border: none;
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius);
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        /* Export Section */
+        .export-section {
+            background-color: var(--muted);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .export-section h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .export-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .page-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .header-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .chart-section {
+                grid-template-columns: 1fr;
+            }
+
+            .data-section {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .export-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo heading-primary">MindCare</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="chat.html">AI Support</a></li>
+                <li><a href="booking.html">Book Appointment</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="community.html">Community</a></li>
+                <li><a href="admin.html" class="active">Admin</a></li>
+            </ul>
+            <div class="admin-badge">
+                <i class="fas fa-shield-alt"></i> Administrator
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="header-content">
+                <h1 class="heading-primary">Admin Dashboard</h1>
+                <p>Monitor platform usage, identify mental health trends, and plan effective interventions with anonymous analytics.</p>
+            </div>
+            <div class="header-actions">
+                <button class="action-button" onclick="exportReport()">
+                    <i class="fas fa-download"></i> Export Report
+                </button>
+                <button class="action-button secondary" onclick="refreshData()">
+                    <i class="fas fa-sync-alt"></i> Refresh Data
+                </button>
+            </div>
+        </div>
+
+        <!-- Alert Section -->
+        <div class="alert-section">
+            <div class="alert-header">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>Priority Alerts</h3>
+            </div>
+            <ul class="alert-list">
+                <li class="alert-item">
+                    <div class="alert-content">
+                        <i class="fas fa-exclamation-circle" style="color: #dc2626;"></i>
+                        <span>Spike in crisis-related chat sessions detected (3x normal volume)</span>
+                    </div>
+                    <div>
+                        <span class="alert-time">2 hours ago</span>
+                        <button class="resolve-button" onclick="resolveAlert(1)">Investigate</button>
+                    </div>
+                </li>
+                <li class="alert-item">
+                    <div class="alert-content">
+                        <i class="fas fa-info-circle" style="color: #f59e0b;"></i>
+                        <span>High demand for anxiety resources - consider expanding content</span>
+                    </div>
+                    <div>
+                        <span class="alert-time">1 day ago</span>
+                        <button class="resolve-button" onclick="resolveAlert(2)">Review</button>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Metrics Dashboard -->
+        <div class="dashboard-grid">
+            <div class="metric-card">
+                <div class="metric-icon users">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="metric-value">2,847</div>
+                <div class="metric-label">Active Users (30 days)</div>
+                <div class="metric-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>+12.5% from last month</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon chat">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <div class="metric-value">8,234</div>
+                <div class="metric-label">AI Chat Sessions</div>
+                <div class="metric-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>+18.3% from last month</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon appointments">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="metric-value">456</div>
+                <div class="metric-label">Appointments Booked</div>
+                <div class="metric-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>+8.7% from last month</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon resources">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div class="metric-value">12,567</div>
+                <div class="metric-label">Resources Accessed</div>
+                <div class="metric-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>+22.1% from last month</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon community">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="metric-value">1,234</div>
+                <div class="metric-label">Community Posts</div>
+                <div class="metric-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>+15.2% from last month</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon crisis">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="metric-value">23</div>
+                <div class="metric-label">Crisis Interventions</div>
+                <div class="metric-change negative">
+                    <i class="fas fa-arrow-down"></i>
+                    <span>-5.2% from last month</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="chart-section">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Mental Health Trends</h3>
+                    <select class="chart-filter" id="trendsFilter">
+                        <option value="7">Last 7 days</option>
+                        <option value="30" selected>Last 30 days</option>
+                        <option value="90">Last 90 days</option>
+                    </select>
+                </div>
+                <div class="chart-container">
+                    <canvas id="trendsChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Support Categories</h3>
+                </div>
+                <div class="chart-container small">
+                    <canvas id="categoriesChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Tables Section -->
+        <div class="data-section">
+            <div class="data-card">
+                <h3 class="chart-title">Top Mental Health Concerns</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Concern</th>
+                            <th>Sessions</th>
+                            <th>Trend</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Academic Stress</td>
+                            <td>2,847</td>
+                            <td style="color: #ef4444;">↑ 15%</td>
+                        </tr>
+                        <tr>
+                            <td>Anxiety</td>
+                            <td>2,234</td>
+                            <td style="color: #ef4444;">↑ 22%</td>
+                        </tr>
+                        <tr>
+                            <td>Depression</td>
+                            <td>1,567</td>
+                            <td style="color: #10b981;">↓ 8%</td>
+                        </tr>
+                        <tr>
+                            <td>Sleep Issues</td>
+                            <td>1,234</td>
+                            <td style="color: #ef4444;">↑ 12%</td>
+                        </tr>
+                        <tr>
+                            <td>Relationship Issues</td>
+                            <td>987</td>
+                            <td style="color: #10b981;">↓ 3%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="data-card">
+                <h3 class="chart-title">Counselor Availability</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Counselor</th>
+                            <th>Status</th>
+                            <th>Load</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <span class="status-indicator online"></span>
+                                Dr. Sarah Smith
+                            </td>
+                            <td>Available</td>
+                            <td>12/15</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="status-indicator busy"></span>
+                                Dr. Michael Johnson
+                            </td>
+                            <td>Busy</td>
+                            <td>15/15</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="status-indicator online"></span>
+                                Dr. Emily Williams
+                            </td>
+                            <td>Available</td>
+                            <td>8/15</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="status-indicator offline"></span>
+                                Dr. David Brown
+                            </td>
+                            <td>Off Duty</td>
+                            <td>0/15</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="status-indicator online"></span>
+                                Dr. Lisa Davis
+                            </td>
+                            <td>Available</td>
+                            <td>10/15</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Export Section -->
+        <div class="export-section">
+            <h3 class="heading-secondary">Generate Reports</h3>
+            <p style="margin-bottom: 2rem; color: var(--muted-foreground);">Export anonymous analytics and trend reports for institutional planning and policy development.</p>
+            <div class="export-buttons">
+                <button class="action-button" onclick="exportReport('monthly')">
+                    <i class="fas fa-file-pdf"></i> Monthly Report
+                </button>
+                <button class="action-button" onclick="exportReport('trends')">
+                    <i class="fas fa-chart-line"></i> Trend Analysis
+                </button>
+                <button class="action-button" onclick="exportReport('usage')">
+                    <i class="fas fa-users"></i> Usage Statistics
+                </button>
+                <button class="action-button" onclick="exportReport('interventions')">
+                    <i class="fas fa-shield-alt"></i> Intervention Report
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize charts when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTrendsChart();
+            initializeCategoriesChart();
+            initializeFilters();
+        });
+
+        // Mental Health Trends Chart
+        function initializeTrendsChart() {
+            const ctx = document.getElementById('trendsChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                    datasets: [
+                        {
+                            label: 'Anxiety',
+                            data: [45, 52, 48, 61],
+                            borderColor: '#be123c',
+                            backgroundColor: 'rgba(190, 18, 60, 0.1)',
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Depression',
+                            data: [32, 28, 35, 30],
+                            borderColor: '#ec4899',
+                            backgroundColor: 'rgba(236, 72, 153, 0.1)',
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Academic Stress',
+                            data: [58, 65, 72, 68],
+                            borderColor: '#f59e0b',
+                            backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Sleep Issues',
+                            data: [25, 30, 28, 35],
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Number of Sessions'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Support Categories Chart
+        function initializeCategoriesChart() {
+            const ctx = document.getElementById('categoriesChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Academic Stress', 'Anxiety', 'Depression', 'Sleep Issues', 'Relationships', 'Other'],
+                    datasets: [{
+                        data: [35, 28, 18, 12, 5, 2],
+                        backgroundColor: [
+                            '#be123c',
+                            '#ec4899',
+                            '#f59e0b',
+                            '#10b981',
+                            '#3b82f6',
+                            '#6b7280'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize filter functionality
+        function initializeFilters() {
+            const trendsFilter = document.getElementById('trendsFilter');
+            trendsFilter.addEventListener('change', function() {
+                // In a real app, this would update the chart with new data
+                console.log('Filter changed to:', this.value, 'days');
+            });
+        }
+
+        // Export report functionality
+        function exportReport(type = 'general') {
+            const reportTypes = {
+                'general': 'General Analytics Report',
+                'monthly': 'Monthly Summary Report',
+                'trends': 'Mental Health Trends Analysis',
+                'usage': 'Platform Usage Statistics',
+                'interventions': 'Crisis Intervention Report'
+            };
+
+            const reportName = reportTypes[type] || 'Analytics Report';
+            
+            // Simulate report generation
+            const button = event.target;
+            const originalText = button.innerHTML;
+            
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                alert(`${reportName} has been generated and downloaded.\n\nThis report contains anonymous, aggregated data suitable for institutional planning and policy development.`);
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }, 2000);
+        }
+
+        // Refresh data functionality
+        function refreshData() {
+            const button = event.target;
+            const originalText = button.innerHTML;
+            
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                // Simulate data refresh
+                location.reload();
+            }, 1500);
+        }
+
+        // Resolve alert functionality
+        function resolveAlert(alertId) {
+            if (confirm('Mark this alert as resolved? This action cannot be undone.')) {
+                const alertItem = event.target.closest('.alert-item');
+                alertItem.style.opacity = '0.5';
+                event.target.innerHTML = 'Resolved';
+                event.target.disabled = true;
+                
+                setTimeout(() => {
+                    alertItem.remove();
+                }, 1000);
+            }
+        }
+
+        // Simulate real-time updates
+        setInterval(() => {
+            // In a real app, this would fetch new data from the server
+            const activeUsers = document.querySelector('.metric-card .metric-value');
+            if (activeUsers) {
+                const currentValue = parseInt(activeUsers.textContent.replace(',', ''));
+                const newValue = currentValue + Math.floor(Math.random() * 5);
+                activeUsers.textContent = newValue.toLocaleString();
+            }
+        }, 30000); // Update every 30 seconds
+    </script>
+</body>
+</html>

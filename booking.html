@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - MindCare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: #ffffff;
+            --foreground: #475569;
+            --card: #fdf2f8;
+            --card-foreground: #475569;
+            --primary: #be123c;
+            --primary-foreground: #ffffff;
+            --secondary: #fdf2f8;
+            --secondary-foreground: #475569;
+            --muted: #fefce8;
+            --muted-foreground: #374151;
+            --accent: #ec4899;
+            --accent-foreground: #ffffff;
+            --border: #e2e8f0;
+            --radius: 0.5rem;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+        }
+
+        .heading-primary {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+        }
+
+        .heading-secondary {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: var(--background);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--foreground);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .back-button {
+            background-color: var(--secondary);
+            color: var(--secondary-foreground);
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: calc(100vh - 80px);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+            background: linear-gradient(135deg, var(--background) 0%, var(--secondary) 100%);
+            border-radius: var(--radius);
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: var(--muted-foreground);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .privacy-notice {
+            background-color: var(--muted);
+            border: 1px solid #fbbf24;
+            padding: 1rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .privacy-notice i {
+            color: #f59e0b;
+            margin-right: 0.5rem;
+        }
+
+        /* Booking Container */
+        .booking-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .booking-section {
+            background-color: var(--card);
+            padding: 2rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Service Selection */
+        .service-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .service-option {
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: var(--background);
+        }
+
+        .service-option:hover {
+            border-color: var(--primary);
+            background-color: var(--secondary);
+        }
+
+        .service-option.selected {
+            border-color: var(--primary);
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+        }
+
+        .service-option h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .service-option p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .service-option .duration {
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Calendar */
+        .calendar-container {
+            margin-bottom: 2rem;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .calendar-nav {
+            background-color: var(--secondary);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-nav:hover {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background-color: var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .calendar-day {
+            background-color: var(--background);
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .calendar-day:hover:not(.disabled) {
+            background-color: var(--secondary);
+        }
+
+        .calendar-day.selected {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+        }
+
+        .calendar-day.disabled {
+            background-color: var(--muted);
+            color: var(--muted-foreground);
+            cursor: not-allowed;
+        }
+
+        .calendar-day.header {
+            background-color: var(--card);
+            font-weight: 600;
+            cursor: default;
+        }
+
+        /* Time Slots */
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .time-slot {
+            background-color: var(--background);
+            border: 1px solid var(--border);
+            padding: 0.75rem;
+            border-radius: var(--radius);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .time-slot:hover:not(.unavailable) {
+            background-color: var(--secondary);
+            border-color: var(--primary);
+        }
+
+        .time-slot.selected {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            border-color: var(--primary);
+        }
+
+        .time-slot.unavailable {
+            background-color: var(--muted);
+            color: var(--muted-foreground);
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        /* Booking Form */
+        .booking-form {
+            background-color: var(--card);
+            padding: 2rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--card-foreground);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(190, 18, 60, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+        }
+
+        .submit-button {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-button:hover:not(:disabled) {
+            background-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .submit-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Emergency Contact */
+        .emergency-section {
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .emergency-section h3 {
+            color: #dc2626;
+            margin-bottom: 1rem;
+        }
+
+        .emergency-section p {
+            margin-bottom: 1rem;
+            color: #7f1d1d;
+        }
+
+        .emergency-button {
+            background-color: #dc2626;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .emergency-button:hover {
+            background-color: #b91c1c;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .time-slots {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo heading-primary">MindCare</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="chat.html">AI Support</a></li>
+                <li><a href="booking.html" class="active">Book Appointment</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="community.html">Community</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="heading-primary">Book Your Appointment</h1>
+            <p>Schedule a confidential session with our mental health professionals. All appointments are private and secure.</p>
+        </div>
+
+        <!-- Privacy Notice -->
+        <div class="privacy-notice">
+            <i class="fas fa-shield-alt"></i>
+            <strong>Your Privacy is Protected:</strong> All appointments are confidential. You can book anonymously or provide minimal information as needed.
+        </div>
+
+        <!-- Booking Container -->
+        <div class="booking-container">
+            <!-- Service Selection -->
+            <div class="booking-section">
+                <h2 class="section-title">
+                    <i class="fas fa-heart"></i>
+                    Select Service Type
+                </h2>
+                <div class="service-options">
+                    <div class="service-option" data-service="individual">
+                        <h4>Individual Counseling</h4>
+                        <p>One-on-one session with a licensed counselor</p>
+                        <div class="duration">Duration: 50 minutes</div>
+                    </div>
+                    <div class="service-option" data-service="group">
+                        <h4>Group Therapy</h4>
+                        <p>Small group sessions with peers facing similar challenges</p>
+                        <div class="duration">Duration: 90 minutes</div>
+                    </div>
+                    <div class="service-option" data-service="crisis">
+                        <h4>Crisis Support</h4>
+                        <p>Immediate support for urgent mental health concerns</p>
+                        <div class="duration">Duration: 30-60 minutes</div>
+                    </div>
+                    <div class="service-option" data-service="wellness">
+                        <h4>Wellness Check-in</h4>
+                        <p>Brief session for ongoing mental health maintenance</p>
+                        <div class="duration">Duration: 30 minutes</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar Selection -->
+            <div class="booking-section">
+                <h2 class="section-title">
+                    <i class="fas fa-calendar-alt"></i>
+                    Select Date & Time
+                </h2>
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button class="calendar-nav" id="prevMonth">
+                            <i class="fas fa-chevron-left"></i> Previous
+                        </button>
+                        <h3 id="currentMonth">December 2024</h3>
+                        <button class="calendar-nav" id="nextMonth">
+                            Next <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Calendar will be generated by JavaScript -->
+                    </div>
+                </div>
+                <div class="time-slots" id="timeSlots" style="display: none;">
+                    <!-- Time slots will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Form -->
+        <div class="booking-form" id="bookingForm" style="display: none;">
+            <h2 class="section-title">
+                <i class="fas fa-user"></i>
+                Appointment Details
+            </h2>
+            <form id="appointmentForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name (Optional)</label>
+                        <input type="text" id="lastName" name="lastName" placeholder="You can use initials for privacy">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number (Optional)</label>
+                        <input type="tel" id="phone" name="phone" placeholder="For appointment reminders">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentId">Student ID (Optional)</label>
+                    <input type="text" id="studentId" name="studentId" placeholder="Leave blank for complete anonymity">
+                </div>
+
+                <div class="form-group">
+                    <label for="preferredCounselor">Counselor Preference</label>
+                    <select id="preferredCounselor" name="preferredCounselor">
+                        <option value="">No preference</option>
+                        <option value="dr-smith">Dr. Sarah Smith - General Counseling</option>
+                        <option value="dr-johnson">Dr. Michael Johnson - Anxiety & Depression</option>
+                        <option value="dr-williams">Dr. Emily Williams - Academic Stress</option>
+                        <option value="dr-brown">Dr. David Brown - Relationship Issues</option>
+                        <option value="dr-davis">Dr. Lisa Davis - Crisis Intervention</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="concerns">What would you like to discuss? (Optional)</label>
+                    <textarea id="concerns" name="concerns" placeholder="Share what's on your mind. This helps us prepare for your session and is completely confidential."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="urgency">How urgent is your need for support?</label>
+                    <select id="urgency" name="urgency" required>
+                        <option value="">Please select</option>
+                        <option value="low">Low - General wellness and maintenance</option>
+                        <option value="medium">Medium - Ongoing concerns affecting daily life</option>
+                        <option value="high">High - Significant distress, need support soon</option>
+                        <option value="crisis">Crisis - Immediate support needed</option>
+                    </select>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="anonymous" name="anonymous">
+                    <label for="anonymous">I prefer to keep this appointment completely anonymous</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="reminders" name="reminders" checked>
+                    <label for="reminders">Send me appointment reminders</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">I agree to the <a href="#" style="color: var(--primary);">privacy policy</a> and understand this service is confidential *</label>
+                </div>
+
+                <button type="submit" class="submit-button" id="submitButton">
+                    <i class="fas fa-calendar-check"></i> Book Appointment
+                </button>
+            </form>
+        </div>
+
+        <!-- Emergency Section -->
+        <div class="emergency-section">
+            <h3><i class="fas fa-exclamation-triangle"></i> Need Immediate Help?</h3>
+            <p>If you're experiencing a mental health crisis or having thoughts of self-harm, please don't wait for an appointment.</p>
+            <a href="tel:988" class="emergency-button">
+                <i class="fas fa-phone"></i> Call Crisis Line: 988
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let selectedService = null;
+        let selectedDate = null;
+        let selectedTime = null;
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+
+        // Available time slots (in real app, this would come from backend)
+        const timeSlots = [
+            '09:00 AM', '10:00 AM', '11:00 AM', '12:00 PM',
+            '01:00 PM', '02:00 PM', '03:00 PM', '04:00 PM', '05:00 PM'
+        ];
+
+        // Initialize the booking system
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeServiceSelection();
+            generateCalendar();
+            initializeForm();
+        });
+
+        // Service Selection
+        function initializeServiceSelection() {
+            const serviceOptions = document.querySelectorAll('.service-option');
+            serviceOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove previous selection
+                    serviceOptions.forEach(opt => opt.classList.remove('selected'));
+                    // Add selection to clicked option
+                    this.classList.add('selected');
+                    selectedService = this.dataset.service;
+                    
+                    // Show calendar if service is selected
+                    updateBookingFlow();
+                });
+            });
+        }
+
+        // Calendar Generation
+        function generateCalendar() {
+            const calendarGrid = document.getElementById('calendarGrid');
+            const currentMonthElement = document.getElementById('currentMonth');
+            
+            // Update month display
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                'July', 'August', 'September', 'October', 'November', 'December'];
+            currentMonthElement.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+            
+            // Clear previous calendar
+            calendarGrid.innerHTML = '';
+            
+            // Add day headers
+            const dayHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            dayHeaders.forEach(day => {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day header';
+                dayElement.textContent = day;
+                calendarGrid.appendChild(dayElement);
+            });
+            
+            // Get first day of month and number of days
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const today = new Date();
+            
+            // Add empty cells for days before month starts
+            for (let i = 0; i < firstDay; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day disabled';
+                calendarGrid.appendChild(emptyDay);
+            }
+            
+            // Add days of the month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                dayElement.textContent = day;
+                
+                const dayDate = new Date(currentYear, currentMonth, day);
+                
+                // Disable past dates and weekends for this demo
+                if (dayDate < today || dayDate.getDay() === 0 || dayDate.getDay() === 6) {
+                    dayElement.classList.add('disabled');
+                } else {
+                    dayElement.addEventListener('click', function() {
+                        if (!this.classList.contains('disabled')) {
+                            // Remove previous selection
+                            document.querySelectorAll('.calendar-day.selected').forEach(d => d.classList.remove('selected'));
+                            // Add selection
+                            this.classList.add('selected');
+                            selectedDate = new Date(currentYear, currentMonth, day);
+                            generateTimeSlots();
+                            updateBookingFlow();
+                        }
+                    });
+                }
+                
+                calendarGrid.appendChild(dayElement);
+            }
+        }
+
+        // Time Slot Generation
+        function generateTimeSlots() {
+            const timeSlotsContainer = document.getElementById('timeSlots');
+            timeSlotsContainer.innerHTML = '';
+            timeSlotsContainer.style.display = 'grid';
+            
+            timeSlots.forEach(time => {
+                const timeSlot = document.createElement('div');
+                timeSlot.className = 'time-slot';
+                timeSlot.textContent = time;
+                
+                // Randomly make some slots unavailable for demo
+                if (Math.random() < 0.3) {
+                    timeSlot.classList.add('unavailable');
+                } else {
+                    timeSlot.addEventListener('click', function() {
+                        if (!this.classList.contains('unavailable')) {
+                            // Remove previous selection
+                            document.querySelectorAll('.time-slot.selected').forEach(t => t.classList.remove('selected'));
+                            // Add selection
+                            this.classList.add('selected');
+                            selectedTime = time;
+                            updateBookingFlow();
+                        }
+                    });
+                }
+                
+                timeSlotsContainer.appendChild(timeSlot);
+            });
+        }
+
+        // Calendar Navigation
+        document.getElementById('prevMonth').addEventListener('click', function() {
+            currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            generateCalendar();
+        });
+
+        document.getElementById('nextMonth').addEventListener('click', function() {
+            currentMonth++;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            generateCalendar();
+        });
+
+        // Update Booking Flow
+        function updateBookingFlow() {
+            const bookingForm = document.getElementById('bookingForm');
+            
+            if (selectedService && selectedDate && selectedTime) {
+                bookingForm.style.display = 'block';
+                bookingForm.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Form Handling
+        function initializeForm() {
+            const form = document.getElementById('appointmentForm');
+            const urgencySelect = document.getElementById('urgency');
+            
+            // Handle urgency selection
+            urgencySelect.addEventListener('change', function() {
+                if (this.value === 'crisis') {
+                    if (confirm('You\'ve indicated this is a crisis situation. Would you like to call our crisis line immediately instead of booking an appointment?')) {
+                        window.open('tel:988', '_self');
+                        return;
+                    }
+                }
+            });
+            
+            // Handle form submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Collect form data
+                const formData = new FormData(form);
+                const appointmentData = {
+                    service: selectedService,
+                    date: selectedDate.toDateString(),
+                    time: selectedTime,
+                    firstName: formData.get('firstName'),
+                    lastName: formData.get('lastName'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone'),
+                    studentId: formData.get('studentId'),
+                    preferredCounselor: formData.get('preferredCounselor'),
+                    concerns: formData.get('concerns'),
+                    urgency: formData.get('urgency'),
+                    anonymous: formData.get('anonymous') === 'on',
+                    reminders: formData.get('reminders') === 'on'
+                };
+                
+                // Simulate booking process
+                const submitButton = document.getElementById('submitButton');
+                submitButton.disabled = true;
+                submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Booking...';
+                
+                setTimeout(() => {
+                    alert(`Appointment booked successfully!\n\nService: ${getServiceName(selectedService)}\nDate: ${selectedDate.toDateString()}\nTime: ${selectedTime}\n\nYou will receive a confirmation email shortly.`);
+                    
+                    // Reset form
+                    form.reset();
+                    document.getElementById('bookingForm').style.display = 'none';
+                    document.querySelectorAll('.selected').forEach(el => el.classList.remove('selected'));
+                    selectedService = selectedDate = selectedTime = null;
+                    
+                    submitButton.disabled = false;
+                    submitButton.innerHTML = '<i class="fas fa-calendar-check"></i> Book Appointment';
+                }, 2000);
+            });
+        }
+
+        // Helper function to get service name
+        function getServiceName(service) {
+            const serviceNames = {
+                'individual': 'Individual Counseling',
+                'group': 'Group Therapy',
+                'crisis': 'Crisis Support',
+                'wellness': 'Wellness Check-in'
+            };
+            return serviceNames[service] || service;
+        }
+    </script>
+</body>
+</html>
